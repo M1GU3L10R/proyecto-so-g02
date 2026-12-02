@@ -24,6 +24,7 @@
   requisitos:
     - { texto: "Video", hecho: true }
     - { texto: "Referencia y adaptación", hecho: true }
+    - { texto: "Tabla resumen", hecho: true }
     - { texto: "VM gráfica", hecho: true }
     - { texto: "VM de consola", hecho: true }
     - { texto: "Red", hecho: true }

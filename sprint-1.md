@@ -20,6 +20,16 @@
 2. **Lo que investigamos y adaptamos:** Investigamos el proceso de instalación de Linux Mint 22.3 Cinnamon en una máquina virtual utilizando Oracle VirtualBox. También consultamos información sobre los requisitos de hardware, la asignación de memoria RAM y procesadores, la configuración gráfica y el particionado manual del disco.
 3. **Evidencias:** los cinco puntos siguientes.
 
+## Tabla Resumen — Sprint 1
+
+| Punto (Guía v11) | Configuración y Justificación de Particiones | Comandos Verificados | Evidencia en la Página |
+| :--- | :--- | :--- | :--- |
+| **1. VM Gráfica (`g02-grafica`)** | **Linux Mint 22.3 Cinnamon** (4 GB RAM, 2 CPU, 25 GB disco).<br>• `/` (13 GB): Espacio suficiente para el sistema operativo, entorno gráfico y programas.<br>• `swap` (1,9 GB): Memoria de intercambio para respaldar la RAM.<br>• `/home` (8,4 GB): Aísla los archivos personales y configuraciones de usuario.<br>• `/boot/efi` (488 MB): Espacio necesario para los archivos de arranque UEFI.<br>**Apps:** Firefox, Chromium, Nano y gedit. | `date`<br>`lsblk`<br>`df -h`<br>`cat /etc/fstab`<br>`sudo apt install -y chromium gedit` | [Ir a sección 1](#1-vm-gráfica-g02-grafica) |
+| **2. VM Consola (`g02-consola`)** | **Rocky Linux** (sin entorno gráfico, 2 GB RAM, 2 CPU, 25 GB disco).<br>• `/` 8,59GB: Espacio para el sistema base y binarios del servidor.<br>• `swap` 1.07GB: Área de paginación de apoyo a la memoria RAM.<br>• `/home` 1.07GB: Directorio independiente para archivos de los usuarios.<br>• `/var` 10.74GB: Espacio dedicado para registros (`logs`), caché y contenedores Docker.<br>**Utilidades:** `make`, `rsync`, `curl`, `git` y `wget`. | `date`<br>`lsblk`<br>`df -h`<br>`make --version`<br>`rsync --version`<br>`curl --version`<br>`git --version`<br>`wget --version` | [Ir a sección 2](#2-vm-de-consola-g02-consola) |
+| **3. Configuración de Red** | Dos adaptadores en VirtualBox:<br>• **Adaptador 1 (NAT):** Salida a Internet para descargar paquetes.<br>• **Adaptador 2 (Solo-anfitrión):** Red interna para comunicación entre `g02-grafica` y `g02-consola` (`192.168.56.102`). | `date`<br>`ip a`<br>`ping -c 4 192.168.56.102`<br>`ping -c 4 <IP-grafica>` | [Ir a sección 3](#3-red) |
+| **4. Conexión SSH** | Conexión remota segura desde `g02-grafica` hacia `g02-consola` a través de la red Solo-anfitrión y transferencia de archivo de prueba. | `date`<br>`ssh faver@192.168.56.102`<br>`hostname` | [Ir a sección 4](#4-ssh) |
+| **5. Instantáneas y Código** | Creación de la instantánea `instalacion-limpia` en ambas VMs apagadas y verificación del código asignado (`ND02-Q87V`) en `codigo_sprint1.txt`. | `date`<br>`cat codigo_sprint1.txt` | [Ir a secciones 5 y 6](#5-instantáneas) |
+
 ---
 
 ## 1. VM gráfica (g02-grafica)
@@ -110,6 +120,7 @@ El primer comando actualiza la información de los repositorios y el segundo ins
 Finalmente, abrimos simultáneamente Firefox, Chromium, Nano y gedit para comprobar que las cuatro aplicaciones funcionaban correctamente.
 
 ---
+
 ## 2. VM de consola (g02-consola)
 
 **Qué hicimos:** Creamos una máquina virtual llamada `g02-consola` en Oracle VirtualBox configurada con 2 procesadores y un disco virtual de 25 GB. Realizamos un particionado manual asignando espacios independientes para el sistema raíz (`/`), la memoria de intercambio (`swap`), los archivos personales (`/home`) y los datos variables/registros del sistema (`/var`). Finalmente, verificamos las particiones desde la consola e instalamos las utilidades `make`, `rsync`, `curl`, `git` y `wget`.
