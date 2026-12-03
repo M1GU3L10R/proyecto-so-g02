@@ -188,14 +188,14 @@ cat /etc/fstab
 ```
 ssh faver@192.168.56.102
 ```
+*Conexion en consola:*
 
 ![Comando de conexion en consola](img/ssh-conexion.png)
 
 
-
 **prueba en la conexion ssh:** 
 
-![comando verificacion de conexion en consola](img/verificacion-prueba-ssh.png)
+![comando verificacion de conexion en consola](img/verificacion-conexion-ssh.png)
 
 ---
 
@@ -205,7 +205,11 @@ ssh faver@192.168.56.102
 
 **Captura:**
 
+*Instantanea VM grafica:*
+
 ![Instantanea VM grafica](img/instantanea-vm-grafica.png)
+
+*Instantanea VM consola:*
 
 ![Instantanea VM consola](img/instantanea-vm-consola.png)
 
