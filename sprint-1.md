@@ -221,7 +221,7 @@ ssh faver@192.168.56.102
 
 **Captura:**
 
-![Código Sprint](img/Sprint1_Codigo.png)
+![Código Sprint](img/codigo_sprint1.png)
 
 ---
 
