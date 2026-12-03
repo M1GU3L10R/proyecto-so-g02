@@ -165,9 +165,9 @@ cat /etc/fstab
 
 *Verificación de IP:*
 
-![Verificación de IP consola](img/ip-vm-consola.png)
+![Verificación de IP consola](img/ip-a-vm-consola.png)
 
-![Verificación de IP grafica](img/ip-vm-grafica.png)
+![Verificación de IP grafica](img/ip-a-vm-grafica.png)
 
 
 
@@ -193,11 +193,9 @@ ssh faver@192.168.56.102
 
 
 
-**prueba en la conexion ssh:** Como prueba creamos y enviamos un archivo TXT con el texto "Hola" desde la VM grafica hacia la VM consola:
+**prueba en la conexion ssh:** 
 
-![Prueba: enviar archivo TXT de VM grafica a VM consola](img/prueba-de-ssh-1.png)
-
-![Prueba: Recibir archivo TXT de la VM grafica](img/prueba-de-ssh-2.png)
+![comando verificacion de conexion en consola](img/verificacion-prueba-ssh.png)
 
 ---
 
