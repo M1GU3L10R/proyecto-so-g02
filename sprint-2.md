@@ -329,7 +329,7 @@ Evidencia el acceso directo `Respaldo gráfico` con su ícono en el escritorio y
 
 **Qué hicimos:** 
 
-<a href="" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 24px; background-color: #c1121f; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: bold; font-family: sans-serif;">
+<a href="https://github.com/M1GU3L10R/proyecto-so-g02/blob/main/Scripts/script_consola.sh" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 24px; background-color: #c1121f; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: bold; font-family: sans-serif;">
   ▶ Ver código del script de consola en el repositorio
 </a>
 
