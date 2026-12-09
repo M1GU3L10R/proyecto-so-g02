@@ -232,13 +232,14 @@ Muestra en `g02-grafica` la creación del par de llaves Ed25519 `id_ed25519 priv
 ![actualizando el sistema](img/Sprint2/LLave%20SSH/actualizando_sistem2.png)
 
 Muestra la actualización completa de repositorios y paquetes del sistema con `apt update && apt upgrade -y`, finalizando con la actualización de `initramfs` y `grub` y verificando con `dpkg` y `apt --fix-broken` que no quedaron paquetes rotos ni pendientes.
+
 ---
 
 ## 5. Script gráfico {#s2-5}
 
 **Qué hicimos:** En Linux Mint escribimos un script en Bash que realiza una tarea útil con archivos y que incluye una función, un `if`, un ciclo y comentarios. Lo ejecutamos desde un lanzador `.desktop` con ícono, en el menú de aplicaciones o en el escritorio. El script permitirá seleccionar una carpeta mediante una ventana grafica y crear un respaldo .tar.gz
 
-<a href="" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 24px; background-color: #c1121f; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: bold; font-family: sans-serif;">
+<a href="https://github.com/M1GU3L10R/proyecto-so-g02/blob/main/Scripts/script_grafico.sh" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 24px; background-color: #c1121f; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: bold; font-family: sans-serif;">
   ▶ Ver código del script grafico en el repositorio
 </a>
 
@@ -332,8 +333,31 @@ Evidencia el acceso directo `Respaldo gráfico` con su ícono en el escritorio y
   ▶ Ver código del script de consola en el repositorio
 </a>
 
-**Evidencias:**
+**Comandos**
+```bash
+"Probar validación de error al ejecutar sin argumentos"
+date
+./scripts/backup_proyecto.sh
+echo "codigo de salida: $?"
 
+"Preparar directorio origen, ejecutar respaldo con argumento y verificar éxito"
+date
+sudo mkdir -p /srv/proyecto && echo "prueba" | sudo tee /srv/proyecto/prueba.txt >/dev/null
+./scripts/backup_proyecto.sh /tmp/backups
+echo "codigo de salida: $?"
+ls -lh /tmp/backups
+```
+
+**Evidencias:**
+### Validación de error y código de salida distinto de cero
+![caso que falla](img/Sprint2/script%20consola/cap1.jpeg)
+
+Muestra la ejecución de ./scripts/backup_proyecto.sh sin argumentos; el script valida la falta del parámetro, imprime un mensaje de error claro con su modo de uso y devuelve un código de salida 1.
+
+### Ejecución exitosa de la copia de seguridad
+![caso que funciona](img/Sprint2/script%20consola/cap2.jpeg)
+
+Muestra la creación de /srv/proyecto con un archivo de prueba y la ejecución del script pasando /tmp/backups como argumento; genera la copia comprimida (.tar.gz), confirma el éxito, devuelve código de salida 0 y verifica el respaldo con ls -lh.
 
 ---
 
