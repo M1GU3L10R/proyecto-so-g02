@@ -371,11 +371,81 @@ Muestra la creación de /srv/proyecto con un archivo de prueba y la ejecución d
 **Qué hicimos:** En Rocky Linux consultamos procesos, vimos su consumo de recursos y su jerarquía, los finalizamos, cambiamos su prioridad y leímos información desde `/proc`. También generamos procesos en los estados R, S, T y Z.
 
 **comandos**
-```
+```bash
+"consultar consumo de recursos"
+date
+top
 
+pstree
+pgrep bash
+pgrep -a bash
+
+kill
+pkill sleep
+
+nice
+renice -n 15 -p 2350
+
+ps -eo pid,stat,comm
+python3 zombie.py &
+ps -eo pid,ppid,stat,comm
 ```
 
 **Evidencias:**
+### Lista procesos
+![evidencia lista procesos](img/Sprint2/procesos/lista-proceso.png)
+
+
+Muestra la lista de los procesos dentro de la VM-consola
+
+### Consumo de recursos
+![evidencia comando top](img/Sprint2/procesos/top.png)
+
+
+Muestra el consumo de recursos Permite observar en tiempo real:
+- %CPU: porcentaje de CPU utilizado.
+- %MEM: porcentaje de memoria utilizado.
+- PID: identificador del proceso.
+- PR: prioridad.
+- NI: valor de prioridad Nice.
+
+
+### Jerarquia
+![evidencia comando pstree and pgrep](img/Sprint2/procesos/pstree&pgrep.png)
+
+
+Esto permite visualizar las relaciones entre procesos padres e hijos.
+
+
+### Finalizar procesos
+![evidencia comando kill](img/Sprint2/procesos/pkill.png)
+
+
+Muestra la finalizacion de un proceso como prueba.
+
+
+### Prioridad de procesos
+![evidencia comando nice and renice](img/Sprint2/procesos/nice&renice.png)
+
+Muestra primero la prioridad que tiene un proceso al inicio y luego como se cambia la prioridad.
+
+
+### Incluyendo identificador proceso padre
+![evidencia comando ps -eo pid,stat,comm](img/Sprint2/procesos/ps.png)
+
+
+### Zombie
+![evidencia comando zombie](img/Sprint2/procesos/zombie.png)
+
+
+Muestra la creación de un proceso zombie.
+
+
+### Proceso zombie
+![evidencia comando lista zombie](img/Sprint2/procesos/lista-procesoZombie.png)
+
+
+Muestra la lista de procesos cuando ya se ha creado el proceso zombie.
 
 ---
 
@@ -385,9 +455,8 @@ Muestra la creación de /srv/proyecto con un archivo de prueba y la ejecución d
 
 **Comandos:**
 ```bash
-date
-
 “Versión de Docker”
+date
 docker version
 
 “Prueba de ejecución de contenedor ”
@@ -402,7 +471,7 @@ df -h /var/lib/docker
 docker info | grep "Docker Root Dir"
 ```
 
-*Evidencias:*
+**Evidencias:**
 ### Versión docker
 ![caso que funciona](img/Sprint2/docker/docker_version.png)
 
