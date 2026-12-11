@@ -370,6 +370,11 @@ Muestra la creación de /srv/proyecto con un archivo de prueba y la ejecución d
 
 **Qué hicimos:** En Rocky Linux consultamos procesos, vimos su consumo de recursos y su jerarquía, los finalizamos, cambiamos su prioridad y leímos información desde `/proc`. También generamos procesos en los estados R, S, T y Z.
 
+**comandos**
+```
+
+```
+
 **Evidencias:**
 
 ---
@@ -378,7 +383,50 @@ Muestra la creación de /srv/proyecto con un archivo de prueba y la ejecución d
 
 **Qué hicimos:** Instalamos Docker Engine en la VM de consola, habilitamos el servicio y ejecutamos `hello-world`. Agregamos el usuario al grupo `docker`, cerramos sesión y volvimos a entrar para usar Docker sin `sudo`. Por último, consultamos dónde guarda Docker sus datos.
 
-**Evidencias:**
+**Comandos:**
+```bash
+date
+
+“Versión de Docker”
+docker version
+
+“Prueba de ejecución de contenedor ”
+docker run hello-world
+
+
+“Espacio en disco de la ruta de datos ”
+df -h /var/lib/docker
+
+
+“Ubicación donde Docker guarda sus datos ” 
+docker info | grep "Docker Root Dir"
+```
+
+*Evidencias:*
+### Versión docker
+![caso que funciona](img/Sprint2/docker/docker_version.png)
+
+
+Muestra la verificación de la instalación correcta de Docker Engine (versión 29.10.2), detallando tanto la información del cliente como del servidor y confirmando que el usuario faver tiene permisos para comunicarse con el servicio sin usar sudo. 
+
+
+### Prueba Hello-World
+![caso que funciona](img/Sprint2/docker/hello_world_docker.png)
+
+
+Evidencia la descarga y ejecución exitosa del contenedor de prueba hello-world desde Docker Hub, confirmando que el demonio de Docker puede descargar imágenes, crear contenedores y mostrar su salida en la terminal.
+
+
+### Análisis de disco donde se almacena docker
+![caso que funciona](img/Sprint2/docker/donde_se_monto_docker.png)
+Evidencia la descarga y ejecución exitosa del contenedor de prueba hello-world desde Docker Hub, confirmando que el demonio de Docker puede descargar imágenes, crear contenedores y mostrar su salida en la terminal.
+
+
+### Info general sistema docker
+![caso que funciona](img/Sprint2/docker/info_docker.png)
+
+
+Filtra la información general del sistema Docker para identificar y confirmar la ruta exacta en el sistema de archivos donde se guardan las imágenes, contenedores y volúmenes (/var/lib/docker).
 
 ---
 
