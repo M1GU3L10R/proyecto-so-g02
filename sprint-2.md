@@ -371,7 +371,7 @@ Muestra la creación de /srv/proyecto con un archivo de prueba y la ejecución d
 
 ## 8. Docker Engine {#s2-8}
 
-**Qué hicimos:** Instalamos Docker Engine en la VM grafica, habilitamos el servicio y ejecutamos `hello-world`. Agregamos el usuario al grupo `docker`, cerramos sesión y volvimos a entrar para usar Docker sin `sudo`. Por último, consultamos dónde guarda Docker sus datos.
+**Qué hicimos:** Instalamos Docker Engine en la VM de consola, habilitamos el servicio y ejecutamos `hello-world`. Agregamos el usuario al grupo `docker`, cerramos sesión y volvimos a entrar para usar Docker sin `sudo`. Por último, consultamos dónde guarda Docker sus datos.
 
 **Evidencias:**
 
