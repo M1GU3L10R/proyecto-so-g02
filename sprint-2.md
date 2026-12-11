@@ -227,6 +227,11 @@ sudo dpkg --configure -a && sudo apt --fix-broken install -y
 
 Muestra en `g02-grafica` la creación del par de llaves Ed25519 `id_ed25519 privada` e `id_ed25519.pub` pública sin frase de paso mediante `ssh-keygen -t ed25519`.
 
+### Copia la llave pública a la consola 
+![actualizando el sistema](img/Sprint2/LLave%20SSH/actualizando_sistem1.png)
+
+La imagen tambien muestra como se entra sin contraseña con la llave publica
+
 ### Actualización del sistema
 ![actualizando el sistema](img/Sprint2/LLave%20SSH/actualizando_sistem1.png)
 ![actualizando el sistema](img/Sprint2/LLave%20SSH/actualizando_sistem2.png)
@@ -286,7 +291,7 @@ mousepad ~/.local/share/applications/respaldo-grafico.desktop
 
 Confirma que los paquetes `zenity` para ventanas gráficas y `tar` para la compresión. están instalados y actualizados en el sistema.
 
-### Código del script de consola
+### Código del script de grafica
 ![Código del script de consola](img/Sprint2/script%20grafico/script_img1.png)
 ![Código del script de consola](img/Sprint2/script%20grafico/script_img2.png)
 
@@ -382,9 +387,19 @@ Muestra la creación de /srv/proyecto con un archivo de prueba y la ejecución d
 **Qué hicimos:** Guardamos el código que el docente publicó en el campus en el archivo `codigo_sprint2.txt`, en el home del usuario principal de las dos VMs, y lo mostramos con `cat` y `date`.
 
 **Comandos (en cada VM):**
+```bash
+date 
 
+echo "ND02-RKJB" > codigo_sprint2.txt
+cat codigo_sprint2.txt
+
+```
 
 **Evidencias:**
+### Códigos del sprint 2 en la vm grafica
+![caso que funciona](img/Sprint2/codigo_sprint2/codigo_sprint2_grafico.png)
 
+### Códigos del sprint 2 en la vm consola
+![caso que funciona](img/Sprint2/codigo_sprint2/codigo_sprint2_consola.png)
 
 ---
