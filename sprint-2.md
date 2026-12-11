@@ -17,14 +17,14 @@ Video: pendiente de grabar y subir a YouTube.
 
    [Consultar guía PDF](https://campusvirtual.univalle.edu.co/moodle/pluginfile.php/5371014/mod_resource/content/1/2.%20Guia_Particionamiento_y_Sistemas_de_Archivos.pdf)
 
-2. **Lo que investigamos y adaptamos:** Los comandos de la VM de consola se adaptaron a Rocky Linux (familia Fedora/RHEL): gestor de paquetes `dnf`, firewall `firewalld` (`firewall-cmd`), grupo de administradores `wheel` y Docker Engine desde el repositorio de CentOS, porque Docker no lista Rocky como plataforma verificada. En Linux Mint (VM gráfica) se usaron los equivalentes de la familia Debian/Ubuntu (`apt` y grupo `sudo`). <mark>COMPLETAR</mark> (ajustar con sus palabras)
+2. **Lo que investigamos y adaptamos:** Los comandos de la VM de consola se adaptaron a Rocky Linux (familia Fedora/RHEL): gestor de paquetes `dnf`, firewall `firewalld` (`firewall-cmd`), grupo de administradores `wheel` y Docker Engine desde el repositorio de CentOS, porque Docker no lista Rocky como plataforma verificada. En Linux Mint (VM gráfica) se usaron los equivalentes de la familia Debian/Ubuntu (`apt` y grupo `sudo`).
 
 3. **Evidencias:** los nueve puntos siguientes y el código del sprint. Todas las capturas muestran el prompt y el comando `date`.
 
 **Datos de las máquinas:**
 
 1. `g02-consola` (Rocky Linux): usuario principal `faver`, IP de la red solo-anfitrión `192.168.56.102`.
-2. `g02-grafica` (Linux Mint): usuario principal `miguel`, IP: <mark>COMPLETAR</mark>
+2. `g02-grafica` (Linux Mint): usuario principal `miguel`
 3. Usuarios del equipo en la consola: `miguel`, `faver` y `luis`.
 
 ## Tabla Resumen — Sprint 2
