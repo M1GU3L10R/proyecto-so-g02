@@ -42,15 +42,15 @@
   fecha: "2026-12-10"
   fecha_texto: jue 10 dic
   requisitos:
-    - { texto: "Video", hecho: false }
-    - { texto: "Usuarios y grupo", hecho: false }
-    - { texto: "sudo y permisos", hecho: false }
-    - { texto: "Firewall", hecho: false }
-    - { texto: "Llave SSH y actualización", hecho: false }
-    - { texto: "Script gráfico", hecho: false }
-    - { texto: "Script de consola", hecho: false }
-    - { texto: "Procesos", hecho: false }
-    - { texto: "Docker Engine", hecho: false }
+    - { texto: "Video", hecho: true }
+    - { texto: "Usuarios y grupo", hecho: true }
+    - { texto: "sudo y permisos", hecho: true }
+    - { texto: "Firewall", hecho: true }
+    - { texto: "Llave SSH y actualización", hecho: true }
+    - { texto: "Script gráfico", hecho: true }
+    - { texto: "Script de consola", hecho: true }
+    - { texto: "Procesos", hecho: true }
+    - { texto: "Docker Engine", hecho: true }
 
     
 - numero: 3
@@ -61,9 +61,9 @@
   fecha: "2026-12-17"
   fecha_texto: jue 17 dic
   requisitos:
-    - { texto: "Video", hecho: false }
-    - { texto: "Dockerfile", hecho: false }
-    - { texto: "Contenedor", hecho: false }
-    - { texto: "Docker Hub", hecho: false }
-    - { texto: "Kubernetes", hecho: false }
-    - { texto: "Sitio web", hecho: false }
+    - { texto: "Video", hecho: true }
+    - { texto: "Dockerfile", hecho: true }
+    - { texto: "Contenedor", hecho: true }
+    - { texto: "Docker Hub", hecho: true }
+    - { texto: "Kubernetes", hecho: true }
+    - { texto: "Sitio web", hecho: true }
