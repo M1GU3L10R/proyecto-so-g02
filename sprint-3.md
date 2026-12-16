@@ -4,17 +4,160 @@
 
 ## Video (máximo 5 minutos)
 
-Video: pendiente.
+<a href="" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 24px; background-color: #c1121f; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: bold; font-family: sans-serif;">
+  ▶ Ver Video Sprint 1 en YouTube
+</a>
+
+
+## Referencia, adaptación y evidencias
+
+1. **Referencia del docente:**
+
+   [Consultar documento PDF](https://campusvirtual.univalle.edu.co/moodle/pluginfile.php/5371733/mod_resource/content/1/Proyecto%20Final%20Sistemas%20Operativos%202026%20Sem_2_V11.pdf)
+
+   [Consultar proyecto de referencia](https://joalcasta-uv.github.io/so-proyecto-final-demo/sprint-3.html)
+
+2. **Lo que investigamos y adaptamos:** El ejemplo pedagógico utiliza Alpine Linux (`apk`, `adduser -D` y shell `sh`), mientras que para el Grupo 02 adaptamos el `Dockerfile` a la distribución oficial asignada **Debian 13 Trixie** (`debian:trixie-slim`), usando `apt-get` con `DEBIAN_FRONTEND=noninteractive`, creando el usuario sin privilegios mediante `useradd -m -s /bin/bash estudiante` y ejecutando las sesiones interactivas con `bash`. Asimismo, en `g02-consola` (Rocky Linux) ajustamos la memoria de arranque de Minikube (`--memory=1600mb`) y utilizamos `minikube kubectl --` para gestionar el clúster local con los recursos disponibles de la máquina virtual.
+
+3. **Evidencias:** los cuatro puntos del sprint (Dockerfile, contenedor, Docker Hub y Kubernetes/Minikube) junto con el código del sprint y el video de sustentación. Todas las capturas de terminal muestran el *prompt* (`faver@g02-consola`) y la salida del comando `date`.
+
+**Datos del entorno y despliegue:**
+
+1. `g02-consola` (Rocky Linux): usuario principal `faver`, directorio de trabajo `~/proyecto-docker`.
+2. Imagen base y etiqueta local: `debian:trixie-slim` -> `g02-debian:latest`.
+3. Repositorio público en Docker Hub: `https://hub.docker.com/r/faveribarguen/g02-debian`.
+4. Despliegue en Kubernetes (Minikube): `g02-deployment` (escalado de 2 a 4 réplicas).
+
+---
 
 ## Puntos del sprint
 
-1. Dockerfile: <mark>COMPLETAR</mark>
-2. Contenedor: <mark>COMPLETAR</mark>
-3. Docker Hub: <mark>COMPLETAR</mark>
-4. Kubernetes: <mark>COMPLETAR</mark>
-5. Sitio web: <mark>COMPLETAR</mark>
+## 1. Dockerfile {#s3-1}
 
-Cada punto lleva: qué hicimos, los comandos, la captura y una explicación breve.
+**Qué hicimos:** Partimos de la imagen base oficial asignada al Grupo 02 (`debian:trixie-slim`). Mediante `apt-get` instalamos `git`, `curl`, `nano` y `gcc`, limpiamos la caché del gestor de paquetes y creamos el usuario sin privilegios `estudiante` estableciendo `/home/estudiante` como directorio de trabajo.
+
+**Comandos**
+```bash
+"Construye la imagen local etiquetada como g02-debian"
+docker build -t g02-debian .
+
+"Lista las imágenes locales para verificar su creación y tamaño"
+docker images g02-debian
+```
+
+**Evidencias:**
+### Dockerfile en el repositorio
+
+![Dockerfile en el repositorio](img/Sprint3/dockerfile/Captura_01_Dockerfile_repositorio.jpeg)
+
+Muestra la fecha con el comando `date`, la ruta del proyecto y el contenido del archivo `Dockerfile` configurado para el Grupo 02.
+
+### Construcción de la imagen
+
+![Construcción de la imagen](img/Sprint3/dockerfile/Captura_02_docker_build_y_images.jpeg)
+
+Muestra la construcción finalizada de la imagen y la salida de `docker images` confirmando la creación de `g02-debian:latest`.
+
+---
+
+## 2. Contenedor {#s3-2}
+
+**Qué hicimos:** Ejecutamos un contenedor interactivo en segundo plano llamado `g02` a partir de la imagen `g02-debian` y comprobamos su ciclo de vida e inspección con los comandos `run`, `ps`, `exec`, `logs`, `inspect`, `stop` y `rm`.
+
+**Comandos**
+```bash
+"Crea y arranca el contenedor g02 con una terminal en segundo plano"
+docker run -idt --name g02 g02-debian
+
+"Lista todos los contenedores, activos y detenidos"
+docker ps -a
+
+"Abre una sesión interactiva bash dentro del contenedor en ejecución"
+docker exec -it g02 bash
+
+"Muestra lo que el contenedor escribió en su salida estándar"
+docker logs g02
+
+"Muestra la configuración completa del contenedor (red, usuario, rutas)"
+docker inspect g02
+
+"Detiene el contenedor g02"
+docker stop g02
+
+"Elimina el contenedor detenido"
+docker rm g02
+```
+
+**Evidencias:**
+### Creación, listado y ejecución interna (`run`, `ps`, `exec`)
+
+![run ps exec](img/Sprint3/contenedor/Captura_03_docker_run_ps_exec.jpeg)
+
+Muestra el arranque del contenedor `g02`, su estado activo en `docker ps -a` y el ingreso a su terminal `bash` como el usuario `estudiante`.
+
+### Registros e inspección (`logs`, `inspect`)
+
+![logs e inspect](img/Sprint3/contenedor/Captura_04_docker_logs_y_inspect.jpeg)
+
+Muestra la consulta de salida con `docker logs g02` y los parámetros de configuración interna con `docker inspect g02`.
+
+### Detención y eliminación (`stop`, `rm`)
+
+![stop y rm](img/Sprint3/contenedor/Captura_05_docker_stop_y_rm.jpeg)
+
+Muestra la detención del contenedor con `docker stop g02`, su eliminación con `docker rm g02` y la verificación en `docker ps -a`.
+
+---
+
+## 3. Docker Hub {#s3-3}
+
+**Qué hicimos:** Iniciamos sesión en Docker Hub, etiquetamos la imagen como `faveribarguen/g02-debian:1.0` y la publicamos en un repositorio público con su `README` documentado. Luego borramos la copia local y la descargamos nuevamente desde el registro remoto.
+
+**Comandos**
+```bash
+"Inicia sesión en Docker Hub"
+docker login
+
+"Etiqueta la imagen con el formato usuario/nombre:versión"
+docker tag g02-debian faveribarguen/g02-debian:1.0
+
+"Publica la imagen en Docker Hub"
+docker push faveribarguen/g02-debian:1.0
+
+"Elimina la copia local de la imagen"
+docker rmi faveribarguen/g02-debian:1.0
+
+"Descarga nuevamente la imagen desde Docker Hub"
+docker pull faveribarguen/g02-debian:1.0
+```
+
+**Evidencias:**
+### Publicación de la imagen (`push`)
+
+![Docker push](img/Sprint3/dockerhub/Captura_06_docker_push.jpeg)
+
+Muestra el inicio de sesión exitoso y la subida completa de todas las capas hacia `faveribarguen/g02-debian:1.0`.
+
+### Página pública en Docker Hub
+
+![Página pública Docker Hub](img/Sprint3/dockerhub/Captura_07_dockerhub_pagina_publica.jpeg)
+
+Muestra el repositorio público en Docker Hub con la URL visible y la etiqueta `1.0` publicada.
+
+### Descarga desde Docker Hub (`pull`)
+
+![Docker pull](img/Sprint3/dockerhub/Captura_08_docker_pull.jpeg)
+
+Muestra la descarga limpia de `faveribarguen/g02-debian:1.0` desde Docker Hub y su verificación con `docker images`.
+
+### README de la imagen
+
+![README Docker Hub](img/Sprint3/dockerhub/Captura_09_dockerhub_readme.jpeg)
+
+Muestra el `README` indicando el nombre del grupo (Grupo 02), la distribución base (`debian:trixie-slim`), las herramientas instaladas y el comando `docker run` para usarla.
+
+---
+
 
 ## Errores y soluciones
 
