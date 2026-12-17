@@ -411,23 +411,60 @@
     bucle();
   }
 
-  /* ---------- 8. Cuenta regresiva a la próxima entrega ---------- */
+  /* ---------- 8. Cuenta regresiva (se actualiza sola con la hora real) ---------- */
   function cuentaRegresiva() {
     var tarjeta = $('.ruta-cuenta');
     var caja = $('#cuenta');
-    if (!tarjeta || !caja) { return; }
-    var objetivo = new Date(tarjeta.getAttribute('data-objetivo')).getTime();
-    if (isNaN(objetivo)) { return; }
+    var contenedor = $('.hitos');
+    if (!tarjeta || !caja || !contenedor) { return; }
+
+    // Cada fecha del cronograma, con su hora límite exacta
+    var hitos = $$('.hito[data-objetivo]').map(function (el) {
+      return { el: el, t: new Date(el.getAttribute('data-objetivo')).getTime() };
+    }).filter(function (h) { return !isNaN(h.t); });
+    if (!hitos.length) { return; }
+
+    var etiqueta = $('.ruta-etiqueta', tarjeta);
+    var nombre = $('.ruta-nombre', tarjeta);
+    var detalle = $('.ruta-detalle', tarjeta);
+    var actual = null;
 
     function dos(n) { return n < 10 ? '0' + n : String(n); }
     function celda(valor, unidad) { return '<div><b>' + valor + '</b><span>' + unidad + '</span></div>'; }
 
+    // Decide cuál es el próximo hito según la hora de ahora y actualiza la línea de tiempo
+    function elegir(ahora) {
+      var pasados = 0;
+      var proximo = null;
+      hitos.forEach(function (h) {
+        var paso = h.t <= ahora || h.el.classList.contains('estado-hecho');
+        if (paso) { pasados++; h.el.classList.add('estado-hecho'); }
+        else if (!proximo) { proximo = h; }
+      });
+      hitos.forEach(function (h) { h.el.classList.toggle('hito-proximo', h === proximo); });
+      var avance = Math.min(100, (pasados / Math.max(1, hitos.length - 1)) * 100);
+      contenedor.style.setProperty('--avance', avance + '%');
+      return proximo;
+    }
+
     function tic() {
-      var ms = objetivo - Date.now();
-      if (ms <= 0) {
-        caja.innerHTML = '<p class="cuenta-fin">El plazo ya se cumplió</p>';
+      var ahora = Date.now();
+      var proximo = elegir(ahora);
+
+      if (!proximo) {                                   // ya pasaron todas las fechas
+        if (etiqueta) { etiqueta.textContent = 'Calendario completo'; }
+        if (nombre) { nombre.textContent = '¡Proyecto entregado!'; }
+        if (detalle) { detalle.textContent = 'Ya pasaron todas las fechas del cronograma'; }
+        caja.innerHTML = '';
         return false;
       }
+      if (proximo !== actual) {                         // cambió el hito: se actualizan los textos
+        actual = proximo;
+        if (etiqueta) { etiqueta.textContent = proximo.el.getAttribute('data-etiqueta') || 'Próxima entrega'; }
+        if (nombre) { nombre.textContent = proximo.el.getAttribute('data-nombre') || ''; }
+        if (detalle) { detalle.textContent = proximo.el.getAttribute('data-detalle') || ''; }
+      }
+      var ms = proximo.t - ahora;
       var d = Math.floor(ms / 864e5);
       var h = Math.floor((ms % 864e5) / 36e5);
       var m = Math.floor((ms % 36e5) / 6e4);
@@ -435,9 +472,8 @@
       caja.innerHTML = celda(d, d === 1 ? 'día' : 'días') + celda(dos(h), 'horas') + celda(dos(m), 'min') + celda(dos(s), 'seg');
       return true;
     }
-    if (tic()) {
-      var reloj = setInterval(function () { if (!tic()) { clearInterval(reloj); } }, 1000);
-    }
+    tic();
+    setInterval(tic, 1000);
   }
 
   /* ---------- 9. Aparición suave al bajar por la página ---------- */
