@@ -437,7 +437,7 @@
       var pasados = 0;
       var proximo = null;
       hitos.forEach(function (h) {
-        var paso = h.t <= ahora || h.el.classList.contains('estado-hecho');
+        var paso = h.t <= ahora;
         if (paso) { pasados++; h.el.classList.add('estado-hecho'); }
         else if (!proximo) { proximo = h; }
       });
