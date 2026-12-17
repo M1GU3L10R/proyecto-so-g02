@@ -23,14 +23,14 @@
     <div class="hitos" style="--avance: {{ avance_linea }}%">
         <div class="ruta-linea"><div class="ruta-progreso"></div></div>
         {%- for s in site.data.sprints -%}
-        <a class="hito estado-{{ s.estado | replace: ' ', '-' }}{% if prox and s.numero == prox.numero %} hito-proximo{% endif %}" href="{{ s.url | relative_url }}">
+        <a class="hito estado-{{ s.estado | replace: ' ', '-' }}{% if prox and s.numero == prox.numero %} hito-proximo{% endif %}" href="{{ s.url | relative_url }}" data-objetivo="{{ s.fecha }}T{{ hora }}:00{{ zona }}" data-nombre="Sprint {{ s.numero }} · {{ s.titulo }}" data-detalle="{{ s.fecha_texto }} · cierre 11:55 p. m." data-etiqueta="Próxima entrega">
             <span class="hito-punto"></span>
             <span class="hito-fecha">{{ s.fecha_texto }}</span>
             <strong>Sprint {{ s.numero }}</strong>
             <small>{{ s.titulo }}</small>
         </a>
         {%- endfor -%}
-        <div class="hito estado-pendiente{% unless prox %} hito-proximo{% endunless %}">
+        <div class="hito estado-pendiente{% unless prox %} hito-proximo{% endunless %}" data-objetivo="{{ site.data.proyecto.sustentacion.fecha }}T{{ site.data.proyecto.sustentacion.hora }}:00{{ zona }}" data-nombre="{{ site.data.proyecto.sustentacion.titulo }}" data-detalle="{{ site.data.proyecto.sustentacion.fecha_texto }} · {{ site.data.proyecto.sustentacion.hora_texto }}" data-etiqueta="Falta para la sustentación">
             <span class="hito-punto"></span>
             <span class="hito-fecha">{{ site.data.proyecto.sustentacion.fecha_texto }}</span>
             <strong>{{ site.data.proyecto.sustentacion.titulo }}</strong>

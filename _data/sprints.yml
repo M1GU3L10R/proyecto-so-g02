@@ -37,7 +37,7 @@
 - numero: 2
   titulo: Servicios
   resumen: Usuarios, firewall, SSH, scripts, procesos y Docker Engine.
-  estado: pendiente
+  estado: hecho
   url: sprint-2.html
   fecha: "2026-12-10"
   fecha_texto: jue 10 dic
@@ -56,7 +56,7 @@
 - numero: 3
   titulo: Cierre
   resumen: Dockerfile, Docker Hub, Kubernetes y sitio web.
-  estado: pendiente
+  estado: hecho
   url: sprint-3.html
   fecha: "2026-12-17"
   fecha_texto: jue 17 dic
