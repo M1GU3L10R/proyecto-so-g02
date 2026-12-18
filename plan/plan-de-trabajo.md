@@ -43,8 +43,8 @@
 
 ### Sprint 3
 
-1. **Miguel Angel Romero:** Se encargo del apartado de Dockerfile y Kubernetes
-2. **Faver Andrés Ibarguen:** Se encargo de realizar el apartado de Docker Hub
+1. **Miguel Angel Romero:** Se encargo del apartado de Dockerfile 
+2. **Faver Andrés Ibarguen:** Se encargo de realizar el apartado de Docker Hub y Kubernetes
 3. **Luis Felipe Galindo:** Se encargo de hacer el apartado de contenedores y junto a los demas integrante organizaron la informacion en la web
 
 
