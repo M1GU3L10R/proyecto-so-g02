@@ -221,7 +221,6 @@ Muestra el escalado del despliegue g02-deployment a 4 réplicas mediante scale d
 Muestra los 4 pods en ejecución antes y después de eliminar manualmente el pod g02-deployment-5df957d546-9sddn, evidenciando que el ReplicaSet del Deployment recrea automáticamente un nuevo pod (g02-deployment-5df957d546-n8nlq) para mantener las 4 réplicas deseadas.
 
 
-
 ## 5. Código del Sprint 3
 
 **Qué hicimos:** Guardamos el código que el docente publicó en el campus en el archivo `codigo_sprint3.txt`, en el home del usuario principal de las dos VMs, y lo mostramos con `cat` y `date`.
