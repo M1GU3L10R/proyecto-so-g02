@@ -12,4 +12,4 @@ El desarrollo de este proyecto me permitió adquirir experiencia en la instalaci
 
 ## Luis Felipe Galindo
 
-<mark>COMPLETAR</mark>
+Este proyecto fue una experiencia que me permitió aprender cosas que antes no conocía y poner a prueba mis conocimientos en situaciones reales. Aprendí a trabajar con Linux, utilizar comandos en la terminal y comprender cómo funcionan herramientas como Docker. Al principio tuve dificultades para entender algunos procedimientos y lograr que ciertas configuraciones funcionaran correctamente, pero las fui superando mediante la práctica, la investigación y el apoyo de mis compañeros. Me llevo como aprendizaje la importancia de ser paciente. Si tuviera que comenzar nuevamente, dedicaría mas tiempo en leer la documentación para orientarme mejor durante todo el proyecto
