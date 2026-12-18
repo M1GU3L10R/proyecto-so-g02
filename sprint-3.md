@@ -2,7 +2,7 @@
 
 [Volver al inicio](./){: .volver}
 
-## Video (máximo 5 minutos)
+## Video
 
 <a href="https://youtu.be/n8eqc1wNbLc" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 24px; background-color: #c1121f; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: bold; font-family: sans-serif;">
   ▶ Ver Video Sprint 3 en YouTube
@@ -196,7 +196,7 @@ minikube kubectl -- get pods
 
 ### Estado del nodo en Minikube
 
-![Nodo Ready](img/Sprint3/kubernetes/Captura_10_kubectl_get_nodes.png)
+![Get Nodes](img/Sprint3/kubernetes/Captura_9_get_nodes.png)
 
 Muestra la ejecución de `minikube kubectl -- get nodes`, confirmando que el nodo `minikube` con rol `control-plane` se encuentra en estado `Ready`.
 
