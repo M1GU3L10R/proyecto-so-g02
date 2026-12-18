@@ -37,14 +37,14 @@
 
 ### Sprint 2
 
-1. **Miguel Angel Romero:** <mark>COMPLETAR</mark>
-2. **Faver Andrés Ibarguen:** <mark>COMPLETAR</mark>
-3. **Luis Felipe Galindo:** <mark>COMPLETAR</mark>
+1. **Miguel Angel Romero:** Se encargo de generar llaves SSH, actualizar el sistema rocky linux y realizar el script grafico
+2. **Faver Andrés Ibarguen:** Se encargo de hacer el script de consola, consultar los procesos y instalar Docker Engine en la VM de consola
+3. **Luis Felipe Galindo:** Se encargo de crear los usuarios y grupos, verificar sudo y permisos por ultimo activo firewalld
 
 ### Sprint 3
 
-1. **Miguel Angel Romero:** <mark>COMPLETAR</mark>
-2. **Faver Andrés Ibarguen:** <mark>COMPLETAR</mark>
-3. **Luis Felipe Galindo:** <mark>COMPLETAR</mark>
+1. **Miguel Angel Romero:** Se encargo del apartado de Dockerfile y Kubernetes
+2. **Faver Andrés Ibarguen:** Se encargo de realizar el apartado de Docker Hub
+3. **Luis Felipe Galindo:** Se encargo de hacer el apartado de contenedores y junto a los demas integrante organizaron la informacion en la web
 
 
