@@ -162,7 +162,7 @@ Muestra el `README` indicando el nombre del grupo (Grupo 02), la distribución b
 
 **Qué hicimos:** En la máquina virtual de consola (`g02-consola`), iniciamos un clúster local de Kubernetes usando Minikube con el driver de Docker. Desplegamos nuestra imagen personalizada (`faveribarguen/g02-debian:1.0`) mediante un manifiesto `deployment.yaml` con 2 réplicas iniciales manteniendo los contenedores activos con `sleep infinity`. Luego verificamos el entorno interno ejecutando comandos dentro de uno de los pods, escalamos el despliegue a 4 réplicas y comprobamos la autorrecuperación del clúster al eliminar manualmente un pod.
 
-- **Enlace al YAML:** [deployment-g04.yaml](https://github.com/orejuela-ex/Proyecto-SO-g04/blob/main/deployment-g04.yaml)
+- **Enlace al YAML:** [deployment-g04.yaml](https://github.com/M1GU3L10R/proyecto-so-g02/blob/main/deployment-g02.yaml)
 
 **Comandos**
 ```bash
