@@ -2,11 +2,9 @@
 
 [Volver al inicio](./){: .volver}
 
-Un párrafo por integrante, de 4 a 6 líneas: qué aprendió, una dificultad con su solución y qué haría distinto.
-
 ## Miguel Angel Romero
 
-<mark>COMPLETAR</mark>
+Durante el desarrollo del proyecto aprendí a instalar, configurar y administrar maquinas virtuales en este caso del sistema operativo Linux, además de comprender la importancia de los usuarios, permisos y servicios, administracion de recursos y entender tecnologias como Docker. Una de las dificultades que enfrenté fue solucionar errores durante la configuración de algunos componentes, lo cual resolví investigando los mensajes de error y realizando pruebas hasta encontrar una solución. Esta experiencia me permitió fortalecer mis habilidades técnicas y mi capacidad para resolver problemas. Si volviera a realizar el proyecto, organizaría mejor mi tiempo y realizaría las pruebas con mayor anticipación.
 
 ## Faver Andres Ibarguen
 
