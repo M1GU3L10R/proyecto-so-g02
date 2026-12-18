@@ -158,6 +158,67 @@ Muestra el `README` indicando el nombre del grupo (Grupo 02), la distribución b
 
 ---
 
+## 4. Kubernetes
+
+**Qué hicimos:** En la máquina virtual de consola (`g02-consola`), iniciamos un clúster local de Kubernetes usando Minikube con el driver de Docker. Desplegamos nuestra imagen personalizada (`faveribarguen/g02-debian:1.0`) mediante un manifiesto `deployment.yaml` con 2 réplicas iniciales manteniendo los contenedores activos con `sleep infinity`. Luego verificamos el entorno interno ejecutando comandos dentro de uno de los pods, escalamos el despliegue a 4 réplicas y comprobamos la autorrecuperación del clúster al eliminar manualmente un pod.
+
+**Comandos**
+```bash
+"Inicia el clúster local con el driver de Docker (sin sudo)"
+minikube start --driver=docker
+
+"Verifica que el nodo del clúster esté activo"
+minikube kubectl -- get nodes
+
+"Aplica el manifiesto para crear el Deployment"
+minikube kubectl -- apply -f deployment.yaml
+
+"Lista los pods desplegados con información extendida"
+minikube kubectl -- get pods -o wide
+
+"Ingresa a la terminal interactiva de un pod y valida las herramientas instaladas"
+minikube kubectl -- exec -it g02-deployment-5df957d546-pw8x8 -- sh
+git --version
+whoami
+exit
+
+"Escala el número de réplicas del Deployment a 4"
+minikube kubectl -- scale deployment g02-deployment --replicas=4
+
+"Elimina un pod para probar la autorrecuperación y verifica el estado"
+minikube kubectl -- delete pod g02-deployment-5df957d546-9sddn
+minikube kubectl -- get pods
+```
+
+**Evidencias:**
+
+### Estado del nodo en Minikube
+
+![Nodo Ready](img/Sprint3/kubernetes/Captura_10_kubectl_get_nodes.png)
+
+Muestra la ejecución de `minikube kubectl -- get nodes`, confirmando que el nodo `minikube` con rol `control-plane` se encuentra en estado `Ready`.
+
+### Despliegue inicial con 2 réplicas
+
+![Pods iniciales](img/Sprint3/kubernetes/Captura_11_deployment_exec_pod.png)
+
+Muestra la creación del Deployment con apply -f deployment.yaml, el listado inicial de las 2 réplicas con get pods -o wide y el ingreso interactivo al pod g02-deployment-5df957d546-pw8x8 mediante exec -it, comprobando la versión de Git (git version 2.47.3) y la ejecución con el usuario estudiante.
+
+
+### Verificación dentro del contenedor (`exec`)
+
+![Comandos dentro del pod](img/Sprint3/kubernetes/Captura_12_kubectl_scale_replicas.png)
+
+• Muestra el escalado del despliegue g02-deployment a 4 réplicas mediante scale deployment --replicas=4 y el comando get pods confirmando los 4 pods activos en estado Running (1/1).
+
+
+### Escalado a 4 réplicas y autorrecuperación
+
+![Escalado a 4 réplicas](img/Sprint3/kubernetes/Captura_13_kubectl_delete_pod_recreacion.png)
+
+Muestra los 4 pods en ejecución antes y después de eliminar manualmente el pod g02-deployment-5df957d546-9sddn, evidenciando que el ReplicaSet del Deployment recrea automáticamente un nuevo pod (g02-deployment-5df957d546-n8nlq) para mantener las 4 réplicas deseadas.
+
+
 
 ## 5. Código del Sprint 3
 
