@@ -159,7 +159,25 @@ Muestra el `README` indicando el nombre del grupo (Grupo 02), la distribución b
 ---
 
 
-## Errores y soluciones
+## 5. Código del Sprint 3
 
-<mark>COMPLETAR</mark>
+**Qué hicimos:** Guardamos el código que el docente publicó en el campus en el archivo `codigo_sprint3.txt`, en el home del usuario principal de las dos VMs, y lo mostramos con `cat` y `date`.
+
+**Comandos (en cada VM):**
+```bash
+date 
+
+echo "ND02-BXTF" > codigo_sprint3.txt
+cat codigo_sprint3.txt
+
+```
+
+**Evidencias:**
+### Códigos del sprint 3 en la vm grafica
+![caso que funciona](img/Sprint3/codigo_sprint/codigo_sprint3_grafico.png)
+
+### Códigos del sprint 3 en la vm consola
+![caso que funciona](img/Sprint3/codigo_sprint/codigo_sprint3_consola.jpeg)
+
+---
 
