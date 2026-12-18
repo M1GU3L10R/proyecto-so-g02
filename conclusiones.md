@@ -8,7 +8,7 @@ Durante el desarrollo del proyecto aprendí a instalar, configurar y administrar
 
 ## Faver Andres Ibarguen
 
-<mark>COMPLETAR</mark>
+El desarrollo de este proyecto me permitió adquirir experiencia en la instalación de sistemas operativos e integrar diferentes herramientas y tecnologías para comprender mejor la administración de estos mismos. desde la configuración de usuarios y servicios hasta el uso de contenedores, Una de las dificultades que tuve fue trabajar con diferentes entornos y resolver problemas de configuración, lo cual solucioné revisando los comandos, consultando documentación y realizando pruebas. Esto me permitió mejorar mi capacidad de análisis y comprender la importancia de verificar cada procedimiento. Si volviera a realizar el proyecto, comenzaría las configuraciones con mayor anticipación y organizaría mejor las evidencias para evitar contratiempos.
 
 ## Luis Felipe Galindo
 
