@@ -179,5 +179,3 @@ cat codigo_sprint3.txt
 ### Códigos del sprint 3 en la vm consola
 ![caso que funciona](img/Sprint3/codigo_sprint/codigo_sprint3_consola.jpeg)
 
----
-
