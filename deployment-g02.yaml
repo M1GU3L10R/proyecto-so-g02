@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: g02-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: g02
+  template:
+    metadata:
+      labels:
+        app: g02
+    spec:
+      containers:
+      - name: g02
+        image: faveribarguen/g02-debian:1.0
+        command: ["sleep", "infinity"]

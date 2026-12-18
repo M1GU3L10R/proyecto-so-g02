@@ -4,7 +4,7 @@
 
 ## Video (máximo 5 minutos)
 
-<a href="" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 24px; background-color: #c1121f; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: bold; font-family: sans-serif;">
+<a href="https://youtu.be/n8eqc1wNbLc" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 24px; background-color: #c1121f; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: bold; font-family: sans-serif;">
   ▶ Ver Video Sprint 3 en YouTube
 </a>
 
@@ -162,6 +162,8 @@ Muestra el `README` indicando el nombre del grupo (Grupo 02), la distribución b
 
 **Qué hicimos:** En la máquina virtual de consola (`g02-consola`), iniciamos un clúster local de Kubernetes usando Minikube con el driver de Docker. Desplegamos nuestra imagen personalizada (`faveribarguen/g02-debian:1.0`) mediante un manifiesto `deployment.yaml` con 2 réplicas iniciales manteniendo los contenedores activos con `sleep infinity`. Luego verificamos el entorno interno ejecutando comandos dentro de uno de los pods, escalamos el despliegue a 4 réplicas y comprobamos la autorrecuperación del clúster al eliminar manualmente un pod.
 
+- **Enlace al YAML:** [deployment-g04.yaml](https://github.com/orejuela-ex/Proyecto-SO-g04/blob/main/deployment-g04.yaml)
+
 **Comandos**
 ```bash
 "Inicia el clúster local con el driver de Docker (sin sudo)"
@@ -205,11 +207,11 @@ Muestra la ejecución de `minikube kubectl -- get nodes`, confirmando que el nod
 Muestra la creación del Deployment con apply -f deployment.yaml, el listado inicial de las 2 réplicas con get pods -o wide y el ingreso interactivo al pod g02-deployment-5df957d546-pw8x8 mediante exec -it, comprobando la versión de Git (git version 2.47.3) y la ejecución con el usuario estudiante.
 
 
-### Verificación dentro del contenedor (`exec`)
+### Verificación dentro del contenedor
 
 ![Comandos dentro del pod](img/Sprint3/kubernetes/Captura_12_kubectl_scale_replicas.png)
 
-• Muestra el escalado del despliegue g02-deployment a 4 réplicas mediante scale deployment --replicas=4 y el comando get pods confirmando los 4 pods activos en estado Running (1/1).
+Muestra el escalado del despliegue g02-deployment a 4 réplicas mediante scale deployment --replicas=4 y el comando get pods confirmando los 4 pods activos en estado Running (1/1).
 
 
 ### Escalado a 4 réplicas y autorrecuperación
