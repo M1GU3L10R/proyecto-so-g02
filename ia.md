@@ -2,7 +2,7 @@
 
 [Volver al inicio](./){: .volver}
 
-Durante el desarrollo del proyecto se utilizó ChatGPT como herramienta de apoyo para complementar el proceso de aprendizaje y facilitar la comprensión de los temas relacionados con los sistemas operativos. Se empleó para resolver dudas técnicas, interpretar mensajes de error, comprender comandos de Linux y recibir orientación sobre la configuración de servicios, la elaboración de scripts y el uso de tecnologías como Docker y Kubernetes.
+Durante el desarrollo del proyecto se utilizó ChatGPT como herramienta de apoyo para complementar el proceso de aprendizaje y facilitar la comprensión de los temas relacionados con el proyecto. Se empleó para resolver dudas técnicas, interpretar mensajes de error, comprender comandos de Linux y recibir orientación sobre la configuración de servicios, la elaboración de scripts y el uso de tecnologías como Docker y Kubernetes.
 
 Asimismo, se utilizó como apoyo para organizar la estructura del sitio web, consultar alternativas para solucionar problemas y orientar la documentación de las actividades desarrolladas.
 
