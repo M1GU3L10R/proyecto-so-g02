@@ -170,8 +170,7 @@ cat /etc/fstab
 ![Verificación de IP grafica](img/ip-a-vm-grafica.png)
 
 
-
-*Pruebas de conectividad:*
+### Paso 2. Pruebas de conectividad
 
 ![Pruebas de conectividad consola](img/ping-VM-consola.png)
 
@@ -188,12 +187,13 @@ cat /etc/fstab
 ```
 ssh faver@192.168.56.102
 ```
-*Conexion en consola:*
+
+### Conexión en consola
 
 ![Comando de conexion en consola](img/ssh-conexion.png)
 
 
-**prueba en la conexion ssh:** 
+### Prueba en la conexion ssh 
 
 ![comando verificacion de conexion en consola](img/verificacion-conexion-ssh.png)
 
@@ -205,11 +205,11 @@ ssh faver@192.168.56.102
 
 **Captura:**
 
-*Instantanea VM grafica:*
+### Instantanea VM grafica
 
 ![Instantanea VM grafica](img/instantanea-vm-grafica.png)
 
-*Instantanea VM consola:*
+### Instantanea VM consola
 
 ![Instantanea VM consola](img/instantanea-vm-consola.png)
 
