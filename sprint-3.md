@@ -202,19 +202,21 @@ Muestra la ejecución de `minikube kubectl -- get nodes`, confirmando que el nod
 
 ### Despliegue inicial con 2 réplicas
 
-![Pods iniciales](img/Sprint3/kubernetes/Captura_11_deployment_exec_pod.png)
+![Nodo Ready](img/Sprint3/kubernetes/Captura_10_kubectl_get_nodes.png)
 
 Muestra la creación del Deployment con apply -f deployment.yaml, el listado inicial de las 2 réplicas con get pods -o wide y el ingreso interactivo al pod g02-deployment-5df957d546-pw8x8 mediante exec -it, comprobando la versión de Git (git version 2.47.3) y la ejecución con el usuario estudiante.
 
 
 ### Verificación dentro del contenedor
 
-![Comandos dentro del pod](img/Sprint3/kubernetes/Captura_12_kubectl_scale_replicas.png)
+![Pods iniciales](img/Sprint3/kubernetes/Captura_11_deployment_exec_pod.png)
 
 Muestra el escalado del despliegue g02-deployment a 4 réplicas mediante scale deployment --replicas=4 y el comando get pods confirmando los 4 pods activos en estado Running (1/1).
 
 
 ### Escalado a 4 réplicas y autorrecuperación
+
+![Comandos dentro del pod](img/Sprint3/kubernetes/Captura_12_kubectl_scale_replicas.png)
 
 ![Escalado a 4 réplicas](img/Sprint3/kubernetes/Captura_13_kubectl_delete_pod_recreacion.png)
 
